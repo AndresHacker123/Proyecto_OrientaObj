@@ -6,6 +6,15 @@ class Carta
     public string Nombre { get; set; }     
     public string Figura { get; set; }      
     public List<int> Valores { get; set; }  
+    public string Color { get; set; }
+
+    public Carta(string nombre, string figura, List<int> valores, string color)
+    {
+        Nombre = nombre;
+        Figura = figura;
+        Valores = valores;
+        Color = color;
+    }
 }
 
 class Baraja
@@ -20,8 +29,9 @@ class Baraja
 
     private void GenerarCartas()
     {
-        string[] figuras = { "Corazones", "Diamantes", "Tréboles", "Picas" };
+        string[] figuras = { "Corazones", "Diamantes", "Treboles", "Picas" };
         string[] nombres = { "AS", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho", "Nueve", "Diez", "Jack", "Queen", "King" };
+        string color = { "Rojo", "Negro" };
 
         foreach (string figura in figuras)
         {
@@ -39,33 +49,37 @@ class Baraja
 
                     switch (nombre)
                     {
-                        case "Dos": valor = 2; 
-                        break;
-                        case "Tres": valor = 3; 
-                        break;
-                        case "Cuatro": valor = 4; 
-                        break;
-                        case "Cinco": valor = 5; 
-                        break;
-                        case "Seis": valor = 6; 
-                        break;
-                        case "Siete": valor = 7; 
-                        break;
-                        case "Ocho": valor = 8; 
-                        break;
-                        case "Nueve": valor = 9;
-                        break;
-                        default: valor = 10; 
-                        break; 
+                        case "Dos":
+                            valor = 2;
+                            break;
+                        case "Tres":
+                            valor = 3;
+                            break;
+                        case "Cuatro":
+                            valor = 4;
+                            break;
+                        case "Cinco":
+                            valor = 5;
+                            break;
+                        case "Seis":
+                            valor = 6;
+                            break;
+                        case "Siete":
+                            valor = 7;
+                            break;
+                        case "Ocho":
+                            valor = 8;
+                            break;
+                        case "Nueve":
+                            valor = 9;
+                            break;
+                        default:
+                            valor = 10;
+                            break;
                     }
+                    valores = new List<int> {valores};
                 }
-
-                Cartas.Add(new Carta
-                {
-                    Nombre = nombre,
-                    Figura = figura,
-                    Valores = valores
-                });
+                Cartas.Add(new Carta(nombre, figura, valores, color));
             }
         }
     }
