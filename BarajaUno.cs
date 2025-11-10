@@ -20,7 +20,7 @@ namespace Uno
         Rojo,
         Verde,
         Amarillo,
-        Comodines // Comodines
+        Comodines
     }
 
     public class CartaUno
@@ -68,19 +68,13 @@ namespace Uno
             Generar();
         }
 
-        // Genera las 108 cartas según especificación (sin jokers)
         public void Generar()
         {
             Cartas.Clear();
 
-            // 1) Cartas numéricas:
-            // Por color: 1 copia del 0, 2 copias de cada 1..9
             foreach (var color in Colores)
             {
-                // Un 0 por color
                 Cartas.Add(new CartaUno(TipoCartaUno.Numero, color, 0));
-
-                // Dos copias de 1..9 por color
                 for (int num = 1; num <= 9; num++)
                 {
                     Cartas.Add(new CartaUno(TipoCartaUno.Numero, color, num));
@@ -88,7 +82,6 @@ namespace Uno
                 }
             }
 
-            // 2) Cartas especiales con color: por color, dos de cada tipo (Bloqueo, Reversa, Mas2)
             foreach (var color in Colores)
             {
                 for (int i = 0; i < 2; i++)
@@ -99,20 +92,16 @@ namespace Uno
                 }
             }
 
-            // 3) Comodines (sin color): 4 Comodin (Cambio de color) y 4 Mas4
             for (int i = 0; i < 4; i++)
             {
                 Cartas.Add(new CartaUno(TipoCartaUno.Comodin, ColorUno.Comodines));
                 Cartas.Add(new CartaUno(TipoCartaUno.Mas4, ColorUno.Comodines));
             }
 
-            // Al terminar, deberíamos tener 108 cartas
-            // (opcional) validar y lanzar excepción si hay un conteo incorrecto
             if (Cartas.Count != 108)
                 throw new InvalidOperationException($"La baraja UNO generada debe tener 108 cartas, pero se generaron {Cartas.Count}.");
         }
 
-        // Mezcla la baraja (Fisher–Yates)
         public void Mezclar()
         {
             int n = Cartas.Count;
@@ -125,8 +114,6 @@ namespace Uno
             }
         }
 
-        // Robar la carta de arriba (índice 0 = arriba) - devuelve null si no hay cartas
-        // Aquí devolvemos excepción si está vacío para forzar manejo correcto en el juego.
         public CartaUno Robar()
         {
             if (Cartas.Count == 0)
@@ -139,7 +126,6 @@ namespace Uno
 
         public int CartasDisponibles() => Cartas.Count;
 
-        // Método utilitario para depuración / pruebas
         public void MostrarTodas()
         {
             foreach (var c in Cartas)
